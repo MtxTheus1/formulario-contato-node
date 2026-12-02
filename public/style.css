@@ -1,0 +1,68 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background: #c0b7b7;
+}
+
+.form-container {
+  position: relative;
+  width: 60%;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: white;
+  padding: 2rem 0;
+}
+
+.contact-form {
+  width: 80%;
+  min-height: 600px;
+  margin: 0 auto;
+  padding-top: 3rem;
+}
+
+.contact-form h2 {
+  margin-bottom: 1rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 1.5rem;
+  border: none;
+  border-bottom: 1px solid black;
+  padding: 10px;
+  outline: none;
+}
+
+.g-recaptcha {
+  margin-top: 1.5rem;
+}
+
+.submit {
+  border: 1px solid black;
+  padding: 1rem;
+  text-align: center;
+  background-color: white;
+  cursor: pointer;
+}
+
+.submit:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .form-container {
+    width: 100%;
+  }
+
+  .contact-form {
+    width: 90%;
+  }
+}

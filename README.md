@@ -16,7 +16,7 @@ npm install
 
 Crie o arquivo `.env` a partir de `.env.example` e preencha as credenciais SMTP, os emails e a chave secreta do reCAPTCHA.
 
-No arquivo `public/contactform.html`, substitua `SUA_SITE_KEY` pela chave do site do reCAPTCHA.
+No arquivo `public/contactform.html`, substitua a chave publica de testes pela chave do site do reCAPTCHA obtida no Google.
 
 ## Desenvolvimento
 

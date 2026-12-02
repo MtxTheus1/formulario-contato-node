@@ -1,11 +1,24 @@
 require('dotenv').config();
 const express = require('express');
 const nodemailer = require('nodemailer');
-const { validate } = require('deep-email-validator');
 const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
+function isEmailValid(email) {
+  if (!email || email.length > 254) return false;
+  if (!emailRegex.test(email)) return false;
+
+  const parts = email.split('@');
+  if (parts[0].length > 64) return false;
+
+  const domainParts = parts[1].split('.');
+  if (domainParts.length < 2) return false;
+  return !domainParts.some(part => part.length > 63);
+}
 
 app.use(express.static('public'));
 app.use(express.json());
@@ -55,13 +68,10 @@ app.post('/send-email', async (req, res) => {
     }
   }
 
-  const validationResult = await validate(email);
-
-  if (!validationResult.valid) {
+  if (!isEmailValid(email)) {
     return res.status(400).json({
       status: 'error',
-      message: 'Email nao e valido. Por favor, tente novamente!',
-      reason: validationResult.reason
+      message: 'Email nao e valido. Por favor, tente novamente!'
     });
   }
 
